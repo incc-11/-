@@ -1,0 +1,5 @@
+<!-- components/favorite-btn/favorite-btn.wxml -->
+<!-- 自定义收藏按钮：实心红心表示已收藏，空心灰心表示未收藏 -->
+<view class="fav-btn {{active ? 'active' : ''}}" catchtap="onTap">
+  <text class="fav-icon">{{active ? '♥' : '♡'}}</text>
+</view>

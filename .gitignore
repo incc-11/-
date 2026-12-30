@@ -1,0 +1,8 @@
+target/
+uploads/
+node_modules/
+miniprogram_npm/
+project.private.config.json
+.idea/
+*.iml
+.DS_Store

@@ -1,0 +1,24 @@
+/* components/favorite-btn/favorite-btn.wxss */
+.fav-btn {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background-color: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fav-icon {
+  font-size: 36rpx;
+  line-height: 1;
+  color: #999999;
+}
+
+.fav-btn.active {
+  background-color: #fff1f0;
+}
+
+.fav-btn.active .fav-icon {
+  color: #ff4d4f;
+}

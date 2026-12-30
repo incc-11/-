@@ -1,0 +1,47 @@
+<!-- pages/index/index.wxml -->
+<view class="page">
+  <!-- 自定义导航栏：美食屋 -->
+  <view class="nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-bar">
+      <text class="nav-title">美食屋</text>
+    </view>
+  </view>
+
+  <!-- 顶部轮播图 + 开启点餐之旅按钮 -->
+  <view class="hero">
+    <!-- swiper 轮播组件：autoplay 自动切换、circular 循环播放、indicator-dots 指示点 -->
+    <swiper
+      class="hero-swiper"
+      wx:if="{{img_swiper.length > 0}}"
+      autoplay
+      circular
+      indicator-dots
+      interval="3000"
+      duration="500"
+      indicator-color="rgba(0, 0, 0, 0.15)"
+      indicator-active-color="#ff8c00"
+    >
+      <swiper-item wx:for="{{img_swiper}}" wx:key="*this">
+        <image class="hero-image" src="{{item}}" mode="aspectFill"></image>
+      </swiper-item>
+    </swiper>
+    <view class="hero-btn" bindtap="goToList">开启点餐之旅→</view>
+    <!-- 搜索入口：点击进入搜索页 -->
+    <view class="search-entry" bindtap="goSearch">
+      <text class="search-placeholder">搜索菜品 / 奶茶 / 咖啡</text>
+      <text class="search-btn">搜索</text>
+    </view>
+  </view>
+
+  <!-- 广告图（手机点餐免排队） -->
+  <view class="ad" wx:if="{{img_ad}}">
+    <image class="ad-image" src="{{img_ad}}" mode="widthFix"></image>
+  </view>
+
+  <!-- 2x2 分类卡片 -->
+  <view class="category">
+    <view class="category-item" wx:for="{{img_category}}" wx:key="*this" bindtap="goToList">
+      <image class="category-image" src="{{item}}" mode="widthFix"></image>
+    </view>
+  </view>
+</view>

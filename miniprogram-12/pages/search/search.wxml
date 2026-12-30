@@ -1,0 +1,109 @@
+<!-- pages/search/search.wxml -->
+<view class="search-page">
+  <!-- 搜索输入框 -->
+  <view class="search-bar">
+    <view class="search-box">
+      <text class="search-icon">搜索</text>
+      <input
+        class="search-input"
+        placeholder="搜索菜品名称，如：奶茶"
+        placeholder-class="search-placeholder"
+        value="{{keyword}}"
+        confirm-type="search"
+        bindinput="onKeywordInput"
+        bindconfirm="onKeywordConfirm"
+      />
+      <view class="clear-icon" wx:if="{{keyword}}" catchtap="clearKeyword">×</view>
+    </view>
+  </view>
+
+  <!-- 筛选栏：分类、排序（picker 选择器） -->
+  <view class="filter-bar">
+    <picker class="filter-item" mode="selector" range="{{categoryNames}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+      <view class="filter-picker">{{categoryNames[categoryIndex]}} ▾</view>
+    </picker>
+    <picker class="filter-item" mode="selector" range="{{sortNames}}" value="{{sortIndex}}" bindchange="onSortChange">
+      <view class="filter-picker">{{sortNames[sortIndex]}} ▾</view>
+    </picker>
+    <view class="filter-reset" bindtap="resetFilters">重置</view>
+  </view>
+
+  <!-- 价格上限滑动条（slider 组件） -->
+  <view class="slider-row">
+    <text class="slider-label">价格上限</text>
+    <slider
+      class="price-slider"
+      min="0"
+      max="30"
+      step="5"
+      value="{{maxPrice}}"
+      activeColor="#ff8c00"
+      backgroundColor="#eeeeee"
+      block-size="20"
+      bindchanging="onPriceChanging"
+      bindchange="onPriceChange"
+    />
+    <text class="slider-value">{{maxPrice > 0 ? '￥' + maxPrice + ' 以内' : '不限'}}</text>
+  </view>
+
+  <!-- 未输入关键字且未设置筛选时：热门搜索 + 搜索历史 -->
+  <block wx:if="{{!hasQuery}}">
+    <view class="section">
+      <view class="section-head">
+        <text class="section-title">热门搜索</text>
+      </view>
+      <scroll-view class="tag-scroll" scroll-x>
+        <view class="tag-list">
+          <view class="tag hot-tag" wx:for="{{hotWords}}" wx:key="*this" data-word="{{item}}" bindtap="searchTag">{{item}}</view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <text class="section-title">搜索记录</text>
+        <text class="clear-history" wx:if="{{history.length > 0}}" bindtap="clearHistory">清空</text>
+      </view>
+      <view class="tag-list wrap" wx:if="{{history.length > 0}}">
+        <view class="tag" wx:for="{{history}}" wx:key="*this" data-word="{{item}}" bindtap="searchTag">{{item}}</view>
+      </view>
+      <view class="history-empty" wx:else>还没有搜索记录，试试上面的热门词吧</view>
+    </view>
+  </block>
+
+  <!-- 搜索结果 -->
+  <block wx:else>
+    <view class="result-head">
+      <text class="result-count">共找到 {{total}} 个商品</text>
+    </view>
+
+    <view class="result-list" wx:if="{{results.length > 0}}">
+      <view class="food-card" wx:for="{{results}}" wx:key="id" data-id="{{item.id}}" data-category-id="{{item.category_id}}" bindtap="goFood">
+        <image class="food-image" src="{{item.image_url}}" mode="aspectFill"></image>
+        <view class="food-info">
+          <text class="food-name">{{item.name}}</text>
+          <text class="food-price">￥{{item.price}}</text>
+        </view>
+        <view class="food-ops">
+          <favorite-btn foodId="{{item.id}}" isFavorite="{{item.is_favorite}}" bind:change="onFavoriteChange"></favorite-btn>
+          <view class="add-btn" data-id="{{item.id}}" catchtap="addToCart">+</view>
+        </view>
+      </view>
+      <view class="list-tip">{{loading ? '加载中...' : (hasMore ? '上拉加载更多' : '没有更多了')}}</view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty" wx:if="{{searched && results.length === 0 && !loading}}">
+      <view class="empty-badge">空</view>
+      <text class="empty-title">没有找到该菜品</text>
+      <text class="empty-tip">换个关键字，或者清空筛选条件再试试</text>
+      <view class="empty-btn" bindtap="resetFilters">清空筛选条件</view>
+    </view>
+  </block>
+
+  <!-- 底部购物车浮条 -->
+  <view class="cart-float" wx:if="{{cartCount > 0}}" bindtap="goCart">
+    <text>已选 {{cartCount}} 件</text>
+    <text class="cart-go">去结算 →</text>
+  </view>
+</view>

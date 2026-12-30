@@ -1,0 +1,71 @@
+<!-- pages/detail/detail.wxml -->
+<view class="detail-page">
+  <!-- 订单状态 -->
+  <view class="card status-card">
+    <text class="status status-{{order.status}}">{{order.status_text || (order.is_pay ? '已支付' : '待支付')}}</text>
+    <text class="status-sub" wx:if="{{order.status === 3}}">订单已取消</text>
+  </view>
+
+  <!-- 订单信息 -->
+  <view class="card">
+    <view class="row">
+      <text class="label">订单编号</text>
+      <text class="value">{{order.sn}}</text>
+    </view>
+    <view class="row">
+      <text class="label">取餐码</text>
+      <text class="value">{{order.code}}</text>
+    </view>
+    <view class="row">
+      <text class="label">下单时间</text>
+      <text class="value">{{order.create_time}}</text>
+    </view>
+    <view class="row" wx:if="{{order.cancel_time}}">
+      <text class="label">取消时间</text>
+      <text class="value">{{order.cancel_time}}</text>
+    </view>
+    <view class="row" wx:if="{{order.comment}}">
+      <text class="label">备注</text>
+      <text class="value">{{order.comment}}</text>
+    </view>
+  </view>
+
+  <!-- 菜品明细 -->
+  <view class="food-list">
+    <view class="food-item" wx:for="{{order.order_food}}" wx:key="id">
+      <image class="food-image" src="{{item.image_url}}" mode="aspectFill"></image>
+      <view class="food-info">
+        <text class="food-name">{{item.name}}</text>
+        <text class="food-price">￥{{item.price}} × {{item.number}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 合计：使用过优惠券时显示抵扣金额，price 是实付金额 -->
+  <view class="card">
+    <view class="row" wx:if="{{order.coupon_discount > 0}}">
+      <text class="label">优惠券抵扣{{order.coupon_name ? '（' + order.coupon_name + '）' : ''}}</text>
+      <text class="value discount">-￥{{order.coupon_discount}}</text>
+    </view>
+    <view class="row">
+      <text class="label">{{order.coupon_discount > 0 ? '实付金额' : '合计'}}</text>
+      <text class="total">￥{{order.price}}</text>
+    </view>
+  </view>
+
+  <!-- 待支付订单显示：取消订单 / 立即支付 -->
+  <view class="action-bar" wx:if="{{order.status === 0}}">
+    <view class="btn btn-cancel" bindtap="cancelOrder">取消订单</view>
+    <view class="btn btn-pay" bindtap="payOrder">立即支付</view>
+  </view>
+
+  <!-- 支付时选择优惠券的底部弹层 -->
+  <coupon-picker
+    show="{{showCoupon}}"
+    price="{{payPrice}}"
+    coupons="{{coupons}}"
+    paying="{{paying}}"
+    bind:close="closeCoupon"
+    bind:confirm="confirmPay"
+  />
+</view>

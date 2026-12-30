@@ -1,0 +1,83 @@
+<!-- pages/user/user.wxml -->
+<view class="user-page">
+  <block wx:if="{{isLogin}}">
+    <!-- 顶部个人信息卡片：头像（点击更换） + 昵称输入/保存 + 积分/预览头像 -->
+    <view class="profile-card">
+      <!-- 用固定尺寸的 view 包住 button，避免 button 默认宽度撑开导致头像和右侧内容之间出现大片空白 -->
+      <view class="avatar-box">
+        <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar" hover-class="none">
+          <image class="avatar" src="{{avatarUrl ? avatarUrl : '/images/avatar.png'}}" mode="aspectFill"></image>
+        </button>
+      </view>
+      <view class="profile-info">
+        <view class="nick-row">
+          <input
+            class="nickname-input"
+            type="nickname"
+            placeholder="点击填写昵称"
+            placeholder-class="nick-placeholder"
+            value="{{nickName}}"
+            bindinput="onNickname"
+            bindblur="onNickname"
+          />
+          <view class="save-btn" hover-class="save-hover" bindtap="saveProfile">{{saving ? '保存中' : '保存'}}</view>
+        </view>
+        <view class="profile-sub">
+          <view class="points-pill">
+            <text class="points-label">积分</text>
+            <text class="points-num">{{points}}</text>
+          </view>
+          <view class="preview-link" bindtap="previewAvatar">预览头像</view>
+        </view>
+      </view>
+    </view>
+    <view class="avatar-tip">点击头像更换（选中后自动上传）；修改昵称后点“保存”写入数据库</view>
+
+    <!-- 功能入口（使用 navigator 组件，教材 7-2） -->
+    <view class="menu-card">
+      <navigator class="menu-item" open-type="switchTab" url="/pages/order/order" hover-class="menu-hover">
+        <view class="menu-badge badge-order">单</view>
+        <text class="menu-name">我的订单</text>
+        <text class="menu-arrow">›</text>
+      </navigator>
+      <navigator class="menu-item" url="/pages/favorite/favorite" hover-class="menu-hover">
+        <view class="menu-badge badge-fav">藏</view>
+        <text class="menu-name">我的收藏</text>
+        <text class="menu-arrow">›</text>
+      </navigator>
+      <navigator class="menu-item" open-type="switchTab" url="/pages/member/member" hover-class="menu-hover">
+        <view class="menu-badge badge-member">积</view>
+        <text class="menu-name">会员中心</text>
+        <text class="menu-extra">积分 {{points}} | 券 {{couponCount}}</text>
+        <text class="menu-arrow">›</text>
+      </navigator>
+      <view class="menu-item" bindtap="logout" hover-class="menu-hover">
+        <view class="menu-badge badge-logout">退</view>
+        <text class="menu-name">退出登录</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 消费记录 -->
+    <view class="record-section">
+      <text class="record-title">消费记录</text>
+      <view class="record-item" wx:for="{{records}}" wx:key="id">
+        <view class="record-left">
+          <text class="record-sn">{{item.sn}}</text>
+          <text class="record-time">{{item.create_time}}</text>
+        </view>
+        <text class="record-price">￥{{item.price}}</text>
+      </view>
+      <view wx:if="{{records.length === 0}}" class="record-empty">暂无消费记录</view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="unlogin-card">
+      <image class="avatar" src="/images/avatar.png"></image>
+      <text class="title">未登录</text>
+      <text class="desc">登录后可查看订单、收藏和积分</text>
+      <button class="login-btn" bindtap="doLogin">微信登录</button>
+    </view>
+  </block>
+</view>

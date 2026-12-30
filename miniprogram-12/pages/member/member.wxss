@@ -1,0 +1,304 @@
+/* pages/member/member.wxss */
+.member-page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 24rpx 24rpx 100rpx;
+  box-sizing: border-box;
+}
+
+/* 积分卡片 */
+.member-card {
+  background: linear-gradient(135deg, #ffb347 0%, #ff7a00 100%);
+  border-radius: 20rpx;
+  padding: 36rpx 32rpx 28rpx;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8rpx 20rpx rgba(255, 140, 0, 0.28);
+}
+
+.member-label {
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+.member-points {
+  font-size: 80rpx;
+  font-weight: bold;
+  line-height: 1.2;
+  margin: 6rpx 0 20rpx;
+}
+
+.member-stats {
+  display: flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.18);
+  border-radius: 16rpx;
+  padding: 18rpx 0;
+}
+
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-num {
+  font-size: 34rpx;
+  font-weight: bold;
+}
+
+.stat-label {
+  font-size: 22rpx;
+  opacity: 0.9;
+  margin-top: 6rpx;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 52rpx;
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+.member-rule {
+  font-size: 22rpx;
+  opacity: 0.85;
+  margin-top: 18rpx;
+}
+
+/* 标签页 */
+.tabs {
+  display: flex;
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  margin: 24rpx 0 20rpx;
+  padding: 8rpx;
+}
+
+.tab {
+  flex: 1;
+  height: 68rpx;
+  line-height: 68rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #666666;
+  border-radius: 12rpx;
+}
+
+.tab.active {
+  background-color: #fff4e6;
+  color: #ff8c00;
+  font-weight: bold;
+}
+
+/* 积分明细 */
+.panel {
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+}
+
+.record-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f2f2f2;
+}
+
+.record-left {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.record-remark {
+  font-size: 28rpx;
+  color: #333333;
+  margin-bottom: 8rpx;
+}
+
+.record-time {
+  font-size: 22rpx;
+  color: #bbbbbb;
+}
+
+.record-points {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-left: 20rpx;
+  flex-shrink: 0;
+}
+
+.record-points.gain {
+  color: #ff8c00;
+}
+
+.record-points.lose {
+  color: #999999;
+}
+
+.list-tip {
+  text-align: center;
+  font-size: 24rpx;
+  color: #bbbbbb;
+  padding: 24rpx 0;
+}
+
+/* 优惠券卡片 */
+.coupon-item, .mycoupon-item {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  padding: 28rpx 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.coupon-amount {
+  width: 150rpx;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  color: #ff8c00;
+  flex-shrink: 0;
+}
+
+.coupon-amount .yen {
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.coupon-amount .num {
+  font-size: 56rpx;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.coupon-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-left: 12rpx;
+  border-left: 1rpx dashed #eeeeee;
+  min-width: 0;
+}
+
+.coupon-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 8rpx;
+}
+
+.coupon-cond {
+  font-size: 22rpx;
+  color: #999999;
+  margin-top: 4rpx;
+}
+
+.coupon-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.exchange-btn {
+  margin: 0;
+  height: 60rpx;
+  line-height: 60rpx;
+  padding: 0 24rpx;
+  font-size: 24rpx;
+  color: #ffffff;
+  background-color: #ff8c00;
+  border-radius: 30rpx;
+  border: none;
+}
+
+.exchange-btn::after {
+  border: none;
+}
+
+.exchange-btn.disabled {
+  background-color: #dddddd;
+  color: #ffffff;
+}
+
+.lack-tip {
+  font-size: 20rpx;
+  color: #ff4d4f;
+  margin-top: 8rpx;
+}
+
+/* 我的优惠券状态 */
+.coupon-status {
+  font-size: 24rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+}
+
+.coupon-status.status-0 {
+  color: #ff8c00;
+  background-color: #fff4e6;
+}
+
+.coupon-status.status-1,
+.coupon-status.status-2 {
+  color: #999999;
+  background-color: #f5f5f5;
+}
+
+.mycoupon-item.used .coupon-amount,
+.mycoupon-item.used .coupon-name {
+  color: #bbbbbb;
+}
+
+/* 空状态 */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 140rpx 40rpx 0;
+}
+
+.empty-badge {
+  width: 120rpx;
+  height: 120rpx;
+  line-height: 120rpx;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 48rpx;
+  margin-bottom: 28rpx;
+}
+
+.empty-badge.orange {
+  background-color: #fff4e6;
+  color: #ff8c00;
+}
+
+.empty-title {
+  font-size: 30rpx;
+  color: #333333;
+  font-weight: bold;
+  margin-bottom: 12rpx;
+}
+
+.empty-tip {
+  font-size: 24rpx;
+  color: #999999;
+  margin-bottom: 40rpx;
+}
+
+.empty-btn {
+  padding: 0 48rpx;
+  height: 68rpx;
+  line-height: 68rpx;
+  background-color: #ff8c00;
+  color: #ffffff;
+  font-size: 28rpx;
+  border-radius: 34rpx;
+}

@@ -1,0 +1,40 @@
+<!-- pages/favorite/favorite.wxml -->
+<view class="fav-page">
+  <block wx:if="{{list.length > 0}}">
+    <view class="top-tip">共收藏 {{total}} 道商品，点击红心可取消收藏</view>
+    <view class="fav-list">
+      <view class="food-card" wx:for="{{list}}" wx:key="id">
+        <image class="food-image" src="{{item.image_url}}" mode="aspectFill"
+               data-id="{{item.id}}" data-category-id="{{item.category_id}}" bindtap="goFood"></image>
+        <view class="food-info" data-id="{{item.id}}" data-category-id="{{item.category_id}}" bindtap="goFood">
+          <text class="food-name">{{item.name}}</text>
+          <text class="food-price">￥{{item.price}}</text>
+        </view>
+        <view class="food-ops">
+          <favorite-btn foodId="{{item.id}}" isFavorite="{{item.is_favorite}}" bind:change="onFavoriteChange"></favorite-btn>
+          <view class="add-btn" data-id="{{item.id}}" catchtap="addToCart">加入购物车</view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view class="empty" wx:elif="{{isLogin}}">
+    <view class="empty-badge">藏</view>
+    <text class="empty-title">还没有收藏的商品</text>
+    <text class="empty-tip">在菜单或搜索页点击 ♡ 就能收藏喜欢的商品</text>
+    <view class="empty-btn" bindtap="goToList">去点餐</view>
+  </view>
+
+  <view class="empty" wx:else>
+    <view class="empty-badge">登</view>
+    <text class="empty-title">登录后查看收藏</text>
+    <text class="empty-tip">收藏记录与微信账号绑定</text>
+    <view class="empty-btn" bindtap="goLogin">去登录</view>
+  </view>
+
+  <!-- 底部购物车浮条 -->
+  <view class="cart-float" wx:if="{{cartCount > 0}}" bindtap="goToList">
+    <text>已选 {{cartCount}} 件</text>
+    <text class="cart-go">去菜单结算 →</text>
+  </view>
+</view>

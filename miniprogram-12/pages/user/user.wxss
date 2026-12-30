@@ -1,0 +1,313 @@
+/* pages/user/user.wxss */
+.user-page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+/* 个人信息卡片 */
+.profile-card {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #ffb347 0%, #ff8c00 100%);
+  border-radius: 20rpx;
+  padding: 32rpx 28rpx;
+  box-shadow: 0 8rpx 20rpx rgba(255, 140, 0, 0.25);
+}
+
+/* 头像外层固定尺寸容器，头像紧贴右侧内容，中间不留大空白 */
+.avatar-box {
+  width: 132rpx;
+  height: 132rpx;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* 头像按钮（open-type="chooseAvatar" 必须是 button）：绝对定位铺满外层容器，
+   这样 button 的默认宽度/内边距不会参与 flex 布局，布局只由 .avatar-box 决定。
+   注意：微信内置样式 button:not([size='mini']){ width:184px } 的选择器优先级(0,1,1)高于
+   单个类名(0,1,0)，会把头像按钮撑成 184px 宽，overflow:hidden 的 50% 圆角再把里面的圆形头像
+   裁成“叶子”形状。所以这里必须用 .avatar-box .avatar-btn（0,2,0）把它压掉，
+   并显式 width/height 132rpx。 */
+.avatar-box .avatar-btn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 132rpx;
+  height: 132rpx;
+  min-width: 0;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  background-color: transparent;
+  border: none;
+  border-radius: 50%;
+  line-height: 1;
+  overflow: hidden;
+}
+
+.avatar-btn::after {
+  border: none;
+}
+
+.avatar {
+  width: 132rpx;
+  height: 132rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.85);
+  background-color: #ffffff;
+  display: block;
+  box-sizing: border-box;
+}
+
+.profile-info {
+  flex: 1;
+  margin-left: 18rpx;
+  min-width: 0;
+}
+
+.nick-row {
+  display: flex;
+  align-items: center;
+}
+
+/* 输入框：width:0 + flex:1 才能在 flex 布局里正常占满剩余空间，不被压缩成小方块 */
+.nickname-input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 64rpx;
+  line-height: 64rpx;
+  background-color: #ffffff;
+  border-radius: 32rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  color: #333333;
+  box-sizing: border-box;
+}
+
+.nick-placeholder {
+  color: #bbbbbb;
+  font-size: 26rpx;
+}
+
+/* 保存按钮用 view 实现，避免 button 默认宽度影响布局 */
+.save-btn {
+  flex-shrink: 0;
+  width: 120rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  margin-left: 12rpx;
+  text-align: center;
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #ff8c00;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 32rpx;
+}
+
+.save-hover {
+  opacity: 0.8;
+}
+
+.profile-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18rpx;
+}
+
+.points-pill {
+  display: flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.25);
+  border-radius: 24rpx;
+  padding: 6rpx 20rpx;
+}
+
+.points-label {
+  font-size: 22rpx;
+  color: #ffffff;
+  margin-right: 10rpx;
+}
+
+.points-num {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+/* 预览头像：半透明小胶囊，和积分胶囊同一行两端对齐 */
+.preview-link {
+  font-size: 22rpx;
+  color: #ffffff;
+  padding: 6rpx 18rpx;
+  border-radius: 24rpx;
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.avatar-tip {
+  display: block;
+  font-size: 22rpx;
+  color: #999999;
+  line-height: 1.5;
+  margin: 16rpx 8rpx 24rpx;
+}
+
+/* 功能入口卡片 */
+.menu-card {
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  height: 100rpx;
+  border-bottom: 1rpx solid #f2f2f2;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-hover {
+  background-color: #fafafa;
+}
+
+.menu-badge {
+  width: 52rpx;
+  height: 52rpx;
+  line-height: 52rpx;
+  text-align: center;
+  border-radius: 14rpx;
+  font-size: 24rpx;
+  color: #ffffff;
+  margin-right: 20rpx;
+}
+
+.badge-order {
+  background-color: #ff8c00;
+}
+
+.badge-fav {
+  background-color: #ff4d4f;
+}
+
+.badge-member {
+  background-color: #faad14;
+}
+
+.badge-logout {
+  background-color: #bbbbbb;
+}
+
+.menu-name {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.menu-extra {
+  font-size: 24rpx;
+  color: #999999;
+  margin-right: 10rpx;
+}
+
+.menu-arrow {
+  font-size: 36rpx;
+  color: #cccccc;
+  line-height: 1;
+}
+
+/* 消费记录 */
+.record-section {
+  width: 100%;
+}
+
+.record-title {
+  font-size: 30rpx;
+  color: #333333;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 16rpx;
+  padding-left: 8rpx;
+}
+
+.record-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.record-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.record-sn {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.record-time {
+  font-size: 22rpx;
+  color: #bbbbbb;
+  margin-top: 8rpx;
+}
+
+.record-price {
+  font-size: 28rpx;
+  color: #ff8c00;
+  font-weight: bold;
+}
+
+.record-empty {
+  text-align: center;
+  color: #999999;
+  font-size: 26rpx;
+  padding-top: 40rpx;
+}
+
+/* 未登录状态 */
+.unlogin-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 120rpx;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333333;
+  margin: 24rpx 0 12rpx;
+}
+
+.desc {
+  font-size: 26rpx;
+  color: #999999;
+  margin-bottom: 40rpx;
+}
+
+.login-btn {
+  width: 360rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  background-color: #ff8c00;
+  color: #ffffff;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+  border: none;
+}
+
+.login-btn::after {
+  border: none;
+}

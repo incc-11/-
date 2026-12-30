@@ -1,0 +1,52 @@
+<!-- pages/list/list.wxml -->
+<view class="list-page">
+  <!-- 顶部搜索入口 -->
+  <view class="search-entry" bindtap="goSearch">
+    <text class="search-placeholder">搜索菜品 / 奶茶 / 咖啡</text>
+    <text class="search-btn">搜索</text>
+  </view>
+
+  <view class="list-body">
+    <!-- 左侧分类栏 -->
+    <scroll-view class="category-nav" scroll-y>
+      <view
+        class="category-item {{currentIndex === index ? 'active' : ''}}"
+        wx:for="{{categories}}"
+        wx:key="id"
+        data-index="{{index}}"
+        bindtap="selectCategory"
+      >
+        {{item.name}}
+      </view>
+    </scroll-view>
+
+    <!-- 右侧菜品列表 -->
+    <scroll-view class="food-list" scroll-y scroll-into-view="{{scrollIntoView}}" scroll-with-animation>
+      <view class="food-item" wx:for="{{currentFoods}}" wx:key="id" id="food-{{item.id}}">
+        <image class="food-image" src="{{item.image_url}}" mode="aspectFill"></image>
+        <view class="food-info">
+          <text class="food-name">{{item.name}}</text>
+          <text class="food-price">￥{{item.price}}</text>
+        </view>
+        <view class="food-right">
+          <!-- 自定义收藏按钮组件 -->
+          <favorite-btn foodId="{{item.id}}" isFavorite="{{item.is_favorite}}" bind:change="onFavoriteChange"></favorite-btn>
+          <view class="food-actions">
+            <view class="btn minus" wx:if="{{item.number > 0}}" data-id="{{item.id}}" bindtap="minus">-</view>
+            <text class="count" wx:if="{{item.number > 0}}">{{item.number}}</text>
+            <view class="btn add" data-id="{{item.id}}" bindtap="add">+</view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 底部购物车栏 -->
+  <view class="cart-bar">
+    <view class="cart-info">
+      <text class="cart-total">合计：￥{{cartPrice}}</text>
+      <text class="cart-count">共 {{cartCount}} 件</text>
+    </view>
+    <view class="cart-btn" bindtap="createOrder">去结算</view>
+  </view>
+</view>

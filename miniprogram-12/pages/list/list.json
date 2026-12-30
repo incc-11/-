@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "菜单",
+  "usingComponents": {
+    "favorite-btn": "/components/favorite-btn/favorite-btn"
+  }
+}

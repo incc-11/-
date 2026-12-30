@@ -1,0 +1,57 @@
+<!-- pages/order/order.wxml -->
+<view class="order-page">
+  <!-- 状态筛选标签 -->
+  <scroll-view class="status-tabs" scroll-x>
+    <view
+      class="status-tab {{currentStatus === item.value ? 'active' : ''}}"
+      wx:for="{{statusTabs}}"
+      wx:key="value"
+      data-status="{{item.value}}"
+      bindtap="changeStatus"
+    >{{item.label}}</view>
+  </scroll-view>
+
+  <block wx:if="{{isLogin}}">
+    <view class="order-list" wx:if="{{orders.length > 0}}">
+      <view class="order-item" wx:for="{{orders}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+        <view class="order-header">
+          <text class="order-sn">{{item.sn}}</text>
+          <text class="order-status status-{{item.status}}">{{item.status_text}}</text>
+        </view>
+        <view class="order-body">
+          <text class="order-food">{{item.first_food_name}}</text>
+          <view class="order-price-wrap">
+            <text class="order-coupon" wx:if="{{item.coupon_discount > 0}}">券抵￥{{item.coupon_discount}}</text>
+            <text class="order-price">￥{{item.price}}</text>
+          </view>
+        </view>
+        <view class="order-footer">
+          <text class="order-time">{{item.create_time}}</text>
+          <!-- 只有待支付订单显示取消 / 支付按钮，catchtap 阻止冒泡 -->
+          <view class="order-actions" wx:if="{{item.status === 0}}">
+            <view class="btn-cancel" data-id="{{item.id}}" catchtap="cancelOrder">取消订单</view>
+            <view class="btn-pay" data-id="{{item.id}}" catchtap="payOrder">立即支付</view>
+          </view>
+        </view>
+      </view>
+      <view class="list-tip">{{loading ? '加载中...' : (hasMore ? '上拉加载更多' : '没有更多了')}}</view>
+    </view>
+
+    <view wx:if="{{orders.length === 0 && !loading}}" class="empty">暂无订单</view>
+  </block>
+
+  <view wx:else class="empty">
+    <text class="empty-text">登录后查看订单</text>
+    <view class="empty-btn" bindtap="goLogin">去登录</view>
+  </view>
+
+  <!-- 支付时选择优惠券的底部弹层 -->
+  <coupon-picker
+    show="{{showCoupon}}"
+    price="{{payPrice}}"
+    coupons="{{coupons}}"
+    paying="{{paying}}"
+    bind:close="closeCoupon"
+    bind:confirm="confirmPay"
+  />
+</view>

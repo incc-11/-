@@ -1,0 +1,112 @@
+/* pages/index/index.wxss */
+.page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+/* 自定义导航栏 */
+.nav {
+  background-color: #ffffff;
+}
+
+.nav-bar {
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+/* 顶部大图 + 按钮 */
+.hero {
+  background-color: #ffffff;
+}
+
+/* 轮播图：banner 图 750 × 350，换成 rpx 正好 350rpx 高 */
+.hero-swiper {
+  width: 100%;
+  height: 350rpx;
+}
+
+.hero-image {
+  width: 100%;
+  height: 350rpx;
+  display: block;
+}
+
+.hero-btn {
+  width: 400rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  margin: 24rpx auto 12rpx;
+  background-color: #ff8c00;
+  color: #ffffff;
+  border-radius: 40rpx;
+  font-size: 30rpx;
+  box-shadow: 0 6rpx 16rpx rgba(255, 140, 0, 0.3);
+}
+
+/* 首页搜索入口 */
+.search-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72rpx;
+  margin: 12rpx 30rpx 24rpx;
+  padding: 0 8rpx 0 28rpx;
+  background-color: #f5f5f5;
+  border-radius: 36rpx;
+}
+
+.search-placeholder {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+.search-btn {
+  height: 56rpx;
+  line-height: 56rpx;
+  padding: 0 28rpx;
+  background-color: #ff8c00;
+  color: #ffffff;
+  font-size: 24rpx;
+  border-radius: 28rpx;
+}
+
+/* 广告图 */
+.ad {
+  background-color: #ffffff;
+  margin-top: 16rpx;
+}
+
+.ad-image {
+  width: 100%;
+  display: block;
+}
+
+/* 2x2 分类卡片 */
+.category {
+  display: flex;
+  flex-wrap: wrap;
+  background-color: #ffffff;
+  margin-top: 16rpx;
+  padding: 8rpx;
+}
+
+.category-item {
+  width: 50%;
+  box-sizing: border-box;
+  padding: 6rpx;
+}
+
+.category-image {
+  width: 100%;
+  display: block;
+  border-radius: 8rpx;
+}
